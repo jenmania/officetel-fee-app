@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>오피스텔 관리비</title>
+
+    <!-- Quill CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css" rel="stylesheet">
+    <!-- Quill JS -->
+    <script src="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.min.js"></script>
+    
+    <!-- Excel (XLSX) Parsing library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'media', // or 'class'
+        theme: {
+          extend: {
+            // custom theme extensions if needed
+          }
+        }
+      }
+    </script>
+    
+    <style>
+      /* Custom global styles can go here */
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background-color: #f7fafc;
+      }
+      .dark body {
+        background-color: #1a202c;
+      }
+
+      /* Quill editor table styles */
+      .ql-editor .quill-table-wrapper {
+        margin: 1rem 0;
+      }
+      .ql-editor table.inserted-table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      .ql-editor table.inserted-table td,
+      .ql-editor table.inserted-table th {
+        border: 1px solid #ccc;
+        padding: 6px;
+        min-width: 40px;
+      }
+      
+       /* Style for the login screen's skewed panel */
+      .login-shape {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -80px;
+          width: 150%;
+          height: 100%;
+          background: #25a2e0; /* A nice shade of blue from the image */
+          transform: skewX(-12deg);
+          z-index: 5;
+      }
+      .login-shape + * {
+          position: relative;
+          z-index: 10;
+      }
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "react/": "https://aistudiocdn.com/react@^19.2.0/",
+        "react": "https://aistudiocdn.com/react@^19.2.0",
+        "@google/genai": "https://aistudiocdn.com/@google/genai@^1.25.0",
+        "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+        "axios": "https://aistudiocdn.com/axios@^1.12.2"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
